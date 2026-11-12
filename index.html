@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Dawood · Software Engineer</title>
+<meta name="description" content="Final-year Computer Science student in Manchester. Hand-tracked VR, real-time C++, physics, computer vision and machine learning, with the tests and tools that prove it works.">
+<meta property="og:title" content="Muhammad Dawood · Software Engineer">
+<meta property="og:description" content="Hand-tracked VR for Meta Quest, real-time C++, physics, computer vision and ML. Playable demos and videos.">
+<meta property="og:image" content="https://dawood2k1.github.io/assets/hero-poster.jpg">
+<meta property="og:url" content="https://dawood2k1.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111418'/%3E%3Ctext x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23ff7a33'%3EMD%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0e1116;
+    --surface: #161b22;
+    --surface-2: #1d232c;
+    --line: #2a313c;
+    --text: #e8ecf1;
+    --muted: #9aa5b1;
+    --accent: #ff7a33;
+    --accent-2: #ffb347;
+    --link: #7cc4ff;
+    --shadow: 0 10px 30px rgba(0,0,0,.35);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --surface-2: #f0f2f5;
+      --line: #dde2e8;
+      --text: #14181f;
+      --muted: #5b6673;
+      --accent: #e2570f;
+      --accent-2: #c46a00;
+      --link: #0b5cad;
+      --shadow: 0 10px 30px rgba(20,24,31,.08);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 16px; }
+  nav .brand { font-weight: 700; color: var(--text); letter-spacing: .2px; white-space: nowrap; }
+  nav .links { display: flex; gap: 18px; font-size: 14.5px; overflow-x: auto; }
+  nav .links a { color: var(--muted); white-space: nowrap; }
+  nav .links a:hover { color: var(--text); text-decoration: none; }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .hero video, .hero .fallback {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(10,12,16,.92) 0%, rgba(10,12,16,.75) 45%, rgba(10,12,16,.25) 100%);
+  }
+  .hero .wrap { position: relative; z-index: 1; padding-top: 96px; padding-bottom: 96px; }
+  .hero .eyebrow { color: var(--accent-2); font-weight: 600; font-size: 14px; letter-spacing: 1.2px; text-transform: uppercase; }
+  .hero h1 { color: #fff; font-size: clamp(36px, 6vw, 60px); line-height: 1.05; margin: 10px 0 14px; letter-spacing: -.5px; }
+  .hero p.lede { color: #d6dde5; font-size: clamp(17px, 2.2vw, 20px); max-width: 620px; margin: 0 0 26px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 15px;
+    border: 1px solid rgba(255,255,255,.25); color: #fff; background: rgba(255,255,255,.08);
+  }
+  .btn:hover { text-decoration: none; background: rgba(255,255,255,.16); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 28px; color: #c3ccd6; font-size: 14.5px; }
+  .facts b { color: #fff; }
+
+  /* Sections */
+  section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+  section h2 { font-size: 28px; margin: 0 0 6px; letter-spacing: -.3px; }
+  section .sub { color: var(--muted); margin: 0 0 32px; max-width: 700px; }
+
+  /* Featured */
+  .featured { display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px; align-items: start; }
+  .featured > *, .grid > *, .more > *, .skills > *, .numbers > *, .tl .row > * { min-width: 0; }
+  img, video { max-width: 100%; }
+  .player { background: #000; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); }
+  .player video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; background: #000; }
+  .player .cap { background: var(--surface); padding: 10px 14px; font-size: 13.5px; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+  .chips li { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); }
+  .points { margin: 0; padding: 0; list-style: none; }
+  .points li { position: relative; padding: 0 0 12px 22px; }
+  .points li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+  .points b { color: var(--text); }
+  .numbers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
+  .num { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .num .v { font-size: 24px; font-weight: 700; color: var(--accent); line-height: 1.1; }
+  .num .l { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+  /* Project cards */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow); }
+  .card img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+  .card .body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .card h3 { margin: 0; font-size: 19px; }
+  .card .stack { font-size: 13px; color: var(--muted); }
+  .card p { margin: 0; color: var(--text); font-size: 15px; }
+  .card .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 6px; }
+  .card .actions a { font-size: 14px; font-weight: 600; padding: 7px 12px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line); color: var(--text); }
+  .card .actions a.go { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .card .actions a:hover { text-decoration: none; filter: brightness(1.06); }
+
+  .more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 26px; }
+  .mini { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .mini h4 { margin: 0 0 4px; font-size: 16px; }
+  .mini .stack { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+  .mini p { margin: 0 0 8px; font-size: 14.5px; }
+  .mini .note { font-size: 13px; color: var(--muted); }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .skill { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .skill h4 { margin: 0 0 10px; font-size: 15px; color: var(--accent-2); text-transform: uppercase; letter-spacing: .8px; }
+  .skill .chips { margin: 0; }
+
+  /* Timeline */
+  .tl { display: grid; gap: 14px; }
+  .tl .row { display: grid; grid-template-columns: 170px 1fr; gap: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .tl .when { color: var(--muted); font-size: 14px; }
+  .tl h4 { margin: 0 0 4px; font-size: 16.5px; }
+  .tl p { margin: 0; font-size: 15px; }
+
+  footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+
+  @media (max-width: 860px) {
+    .featured { grid-template-columns: 1fr; }
+    .numbers { grid-template-columns: repeat(2, 1fr); }
+    .grid, .skills { grid-template-columns: 1fr; }
+    .more { grid-template-columns: 1fr; }
+    .tl .row { grid-template-columns: 1fr; gap: 4px; }
+    .hero .wrap { padding-top: 64px; padding-bottom: 64px; }
+    .hero::after { background: linear-gradient(180deg, rgba(10,12,16,.75) 0%, rgba(10,12,16,.9) 100%); }
+    nav .links { gap: 14px; font-size: 14px; }
+  }
+  @media (max-width: 520px) {
+    nav .links a.opt { display: none; }
+  }
+  @media (max-width: 420px) {
+    nav .brand { font-size: 15px; }
+    nav .links { gap: 11px; font-size: 13.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Muhammad Dawood</a>
+    <div class="links">
+      <a href="#vr">VR game</a>
+      <a href="#projects">Projects</a>
+      <a class="opt" href="#skills">Skills</a>
+      <a class="opt" href="#about">Education</a>
+      <a href="https://github.com/Dawood2k1">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg" aria-hidden="true">
+    <source src="assets/hero.mp4" type="video/mp4">
+  </video>
+  <div class="wrap">
+    <div class="eyebrow">Software engineer · Manchester, UK</div>
+    <h1>Muhammad Dawood</h1>
+    <p class="lede">Final-year Computer Science student at the University of London. I build software you can feel: hand-tracked VR, real-time audio, physics and computer vision, plus the tests and tools that prove it works.</p>
+    <div class="btns">
+      <a class="btn primary" href="#vr">▶ Watch the VR game</a>
+      <a class="btn" href="#projects">Playable demos</a>
+      <a class="btn" href="https://www.linkedin.com/in/muhammaddawood-dev">LinkedIn</a>
+      <a class="btn" href="https://github.com/Dawood2k1">GitHub</a>
+    </div>
+    <div class="facts">
+      <span><b>Python</b>, <b>C++</b>, <b>C#</b>, <b>JavaScript</b></span>
+      <span>IBM AI Engineering &amp; Data Science certified</span>
+      <span>Graduating 2028 · looking for 2027 internships</span>
+    </div>
+  </div>
+</header>
+
+<section id="vr">
+  <div class="wrap">
+    <h2>Superpower: a hand-tracked VR game for Meta Quest</h2>
+    <p class="sub">No controllers. You play with your bare hands: pinch to charge and throw fire, push an open palm to fire a Force Push, raise a palm to phase-step across the room. Chapter One is complete and fully voiced; Chapter Two is in development.</p>
+    <div class="featured">
+      <div class="player">
+        <video controls preload="none" playsinline poster="assets/reel-poster.jpg">
+          <source src="assets/superpower-reel.mp4" type="video/mp4">
+          Your browser can't play this video. <a href="assets/superpower-reel.mp4">Download it</a>.
+        </video>
+        <div class="cap">Chapter One gameplay, recorded on a Meta Quest 2 (2 min 18 s, with sound).</div>
+      </div>
+      <div>
+        <ul class="chips">
+          <li>Unity</li><li>C#</li><li>OpenXR</li><li>XR Hands</li><li>Python</li><li>Meta XR Audio</li><li>Git</li>
+        </ul>
+        <ul class="points">
+          <li><b>Gesture recognition from raw hand data.</b> Palm direction vectors, hand velocity and fingertip distance, with cooldowns and re-arm rules, plus target selection by view angle with a switching margin so aim never flickers.</li>
+          <li><b>Evidence, not guesswork.</b> Python tools parse the headset's logs and report every gesture attempt and why it was refused. I tuned the detectors from that data until every deliberate pinch fired.</li>
+          <li><b>Performance on real hardware.</b> I traced dropped frames to over 4,000 objects drawn in one view and fixed them with occlusion culling, then removed hand jitter with a least-squares fit over the last five hand poses.</li>
+          <li><b>Tested and automated.</b> 157 automated tests in the Unity Test Framework and a scripted build, install and log-capture loop for the headset.</li>
+          <li><b>Sound and voice.</b> HRTF spatial audio, and a Python pipeline on the ElevenLabs API that generates 96 voice lines, checks each against the script and normalises loudness.</li>
+          <li><b>How I work.</b> I build with AI coding assistants every day: I write the specification, review every change and verify it with tests and on the headset.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="numbers">
+      <div class="num"><div class="v">157</div><div class="l">automated tests</div></div>
+      <div class="num"><div class="v">4,000+</div><div class="l">objects cut from one view</div></div>
+      <div class="num"><div class="v">96</div><div class="l">voice lines, generated and checked</div></div>
+      <div class="num"><div class="v">~20</div><div class="l">first-time players finished Chapter One</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects you can try</h2>
+    <p class="sub">Each of these runs in your browser or has a video, and the code is on GitHub where I can share it.</p>
+    <div class="grid">
+      <article class="card">
+        <img src="assets/snooker.jpg" alt="Snooker table with balls and the aiming guide" loading="lazy">
+        <div class="body">
+          <h3>Snooker with a computer opponent</h3>
+          <div class="stack">JavaScript · p5.js · Matter.js</div>
+          <p>Rigid-body physics, spin, full rules and an aiming guide. The opponent has three skill levels and simulates candidate pots and safety shots on a copy of the table before it picks one.</p>
+          <div class="actions">
+            <a class="go" href="https://dawood2k1.github.io/snooker-game/">Play it</a>
+            <a href="https://github.com/Dawood2k1/snooker-game">Code</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="assets/webcam.jpg" alt="Grid of webcam filters and colour-space views" loading="lazy">
+        <div class="body">
+          <h3>Real-time webcam image processing</h3>
+          <div class="stack">JavaScript · p5.js · Graphics Programming, 77%</div>
+          <p>Per-pixel filters, YCbCr and HSV colour spaces, threshold segmentation, and Viola–Jones face detection that drives blur and pixelation on a live camera feed.</p>
+          <div class="actions">
+            <a class="go" href="https://dawood2k1.github.io/webcam-image-processing/">Try it</a>
+            <a href="https://youtu.be/ZBYLMcER8F8">Video</a>
+            <a href="https://github.com/Dawood2k1/webcam-image-processing">Code</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="assets/dj-app.jpg" alt="DJ mixing application with two decks and waveforms" loading="lazy">
+        <div class="body">
+          <h3>DJ mixing application</h3>
+          <div class="stack">C++ · JUCE · Object-Oriented Programming, 91%</div>
+          <p>Two decks with real-time audio, crossfader, cue pads, three-band EQ, filters, level meters, waveforms and a searchable track library, all built from custom JUCE components.</p>
+          <div class="actions">
+            <a class="go" href="https://youtu.be/Yy76vANARSc">Watch the demo</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="assets/bike.jpg" alt="Charts from the bike-sharing demand analysis" loading="lazy">
+        <div class="body">
+          <h3>Bike-sharing demand analysis</h3>
+          <div class="stack">Python · pandas · scikit-learn</div>
+          <p>Cleaning, visualisation, correlation analysis and feature engineering on 17,379 hours of rentals, then Elastic Net and SVR models to predict demand.</p>
+          <div class="actions">
+            <a class="go" href="https://github.com/Dawood2k1/bike-sharing-analysis">Open the notebook</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="more">
+      <div class="mini">
+        <h4>Weather Wiz</h4>
+        <div class="stack">C++ · CMake</div>
+        <p>A command-line app over 40 years of European temperature data, with candlestick charts and moving-average forecasts.</p>
+        <a href="https://github.com/Dawood2k1/weather-wiz-cpp">Code on GitHub</a>
+      </div>
+      <div class="mini">
+        <h4>Casebound</h4>
+        <div class="stack">React Native · Expo · Supabase · Jest</div>
+        <p>A mobile courtroom mystery: two complete cases, offline play, and cloud saves secured with PostgreSQL row-level security.</p>
+        <span class="note">University coursework: code available on request.</span>
+      </div>
+      <div class="mini">
+        <h4>Signal processing</h4>
+        <div class="stack">Python · OpenCV · NumPy</div>
+        <p>Detects, tracks and counts cars in traffic video; recovers a hidden ultrasonic message with hand-written FFT filters; hides text in audio with keyed steganography.</p>
+        <span class="note">University coursework: code available on request.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="sub">What I use, grouped by what it's for.</p>
+    <div class="skills">
+      <div class="skill">
+        <h4>Languages</h4>
+        <ul class="chips"><li>Python</li><li>C++</li><li>C#</li><li>JavaScript</li><li>SQL</li><li>HTML/CSS</li></ul>
+      </div>
+      <div class="skill">
+        <h4>AI and data</h4>
+        <ul class="chips"><li>PyTorch</li><li>TensorFlow/Keras</li><li>scikit-learn</li><li>pandas</li><li>NumPy</li><li>OpenCV</li><li>LLMs</li><li>RAG</li><li>Fine-tuning</li></ul>
+      </div>
+      <div class="skill">
+        <h4>Engineering</h4>
+        <ul class="chips"><li>Git &amp; GitHub</li><li>Unit and integration tests</li><li>Jest</li><li>Unity Test Framework</li><li>Profiling</li><li>Debugging</li><li>Build automation</li><li>Code review</li><li>REST APIs</li></ul>
+      </div>
+      <div class="skill">
+        <h4>Platforms and maths</h4>
+        <ul class="chips"><li>Unity</li><li>OpenXR</li><li>Meta Quest</li><li>JUCE</li><li>React Native</li><li>Supabase</li><li>Node.js</li><li>Linear algebra</li><li>Fourier transforms</li><li>Statistics</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2>Education and experience</h2>
+    <p class="sub">Based in Manchester. I've tutored GCSE and A-level maths, physics and computing since 2019, which is where I learned to explain technical ideas clearly.</p>
+    <div class="tl">
+      <div class="row">
+        <div class="when">2022 – 2028 (expected)</div>
+        <div>
+          <h4>BSc Computer Science, University of London</h4>
+          <p>Academic direction from Goldsmiths. Object-Oriented Programming 91%, Introduction to Programming 87%, Algorithms and Data Structures 79%, Graphics Programming 77%.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">2024 and 2026</div>
+        <div>
+          <h4>IBM professional certificates</h4>
+          <p><a href="https://www.coursera.org/account/accomplishments/professional-cert/S9ZS1KH0N0GL">AI Engineering</a> (PyTorch, Keras, transformers, LLM fine-tuning, RAG) and <a href="https://www.coursera.org/account/accomplishments/professional-cert/7VQZJSPSEEFQ">Data Science</a> (Python, SQL, analysis, machine learning), Coursera.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">Oct – Nov 2026</div>
+        <div>
+          <h4>Freelance Technical Contributor, Mercor</h4>
+          <p>Built and debugged JavaScript deliverables to detailed written specifications, revising work through quality review.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">2019 – present</div>
+        <div>
+          <h4>Private Tutor (self-employed)</h4>
+          <p>GCSE and A-level maths, physics and computer science: finding exactly where a student's reasoning breaks down, step-by-step worked solutions and exam technique.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">Summer 2019</div>
+        <div>
+          <h4>Web Development Intern, Vistabit</h4>
+          <p>Worked with an e-commerce web development team using HTML, Bootstrap and Java.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Muhammad Dawood · Manchester, UK</span>
+    <span><a href="https://www.linkedin.com/in/muhammaddawood-dev">LinkedIn</a> · <a href="https://github.com/Dawood2k1">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+  // Respect reduced-motion: show the poster instead of the looping hero video.
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var v = document.querySelector('.hero-video');
+    if (v) { v.removeAttribute('autoplay'); v.pause(); }
+  }
+</script>
+</body>
+</html>
