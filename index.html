@@ -397,11 +397,17 @@
 </footer>
 
 <script>
-  // Respect reduced-motion: show the poster instead of the looping hero video.
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // Hero loop: respect reduced motion; otherwise make sure it starts even if autoplay was deferred.
+  (function () {
     var v = document.querySelector('.hero-video');
-    if (v) { v.removeAttribute('autoplay'); v.pause(); }
-  }
+    if (!v) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      v.removeAttribute('autoplay'); v.pause(); return;
+    }
+    function start() { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+    if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) start(); });
+  })();
 </script>
 </body>
 </html>
