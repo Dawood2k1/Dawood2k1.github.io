@@ -120,6 +120,7 @@
   .card .body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
   .card h3 { margin: 0; font-size: 19px; }
   .card .stack { font-size: 13px; color: var(--muted); }
+  .card .award { font-size: 13.5px; font-weight: 600; color: var(--accent-2); }
   .card p { margin: 0; color: var(--text); font-size: 15px; }
   .card .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 6px; }
   .card .actions a { font-size: 14px; font-weight: 600; padding: 7px 12px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line); color: var(--text); }
@@ -193,7 +194,7 @@
   <div class="wrap">
     <div class="eyebrow">Software engineer · Manchester, UK</div>
     <h1>Muhammad Dawood</h1>
-    <p class="lede">Final-year Computer Science student at the University of London. I build software you can feel: hand-tracked VR, real-time audio, physics and computer vision, plus the tests and tools that prove it works.</p>
+    <p class="lede">Final-year Computer Science student at the University of London. I build software you can feel: hand-tracked VR, real-time audio, physics, mobile games and computer vision, plus the tests and tools that prove it works.</p>
     <div class="btns">
       <a class="btn primary" href="#vr">▶ Watch the VR game</a>
       <a class="btn" href="#projects">Playable demos</a>
@@ -249,6 +250,19 @@
     <p class="sub">Each of these runs in your browser or has a video, and the code is on GitHub where I can share it.</p>
     <div class="grid">
       <article class="card">
+        <img src="assets/casebound.jpg" alt="Casebound on a phone: the home screen, the theatre scene and an evidence close-up" loading="lazy">
+        <div class="body">
+          <h3>Casebound, a courtroom mystery</h3>
+          <div class="stack">React Native · Expo · Supabase · Jest · Mobile Development, 87%</div>
+          <div class="award">Highest mark of all candidates, April–September 2026 session</div>
+          <p>A one-handed detective game for phones: search the scene, test the evidence, then take the witness's story apart. Two complete cases, offline play, cloud saves secured with PostgreSQL row-level security, and 85 rendered Jest tests.</p>
+          <div class="actions">
+            <a class="go" href="https://dawood2k1.github.io/casebound/">Play it</a>
+            <a href="https://github.com/Dawood2k1/casebound">Code</a>
+          </div>
+        </div>
+      </article>
+      <article class="card">
         <img src="assets/snooker.jpg" alt="Snooker table with balls and the aiming guide" loading="lazy">
         <div class="body">
           <h3>Snooker with a computer opponent</h3>
@@ -284,31 +298,20 @@
           </div>
         </div>
       </article>
-      <article class="card">
-        <img src="assets/bike.jpg" alt="Charts from the bike-sharing demand analysis" loading="lazy">
-        <div class="body">
-          <h3>Bike-sharing demand analysis</h3>
-          <div class="stack">Python · pandas · scikit-learn</div>
-          <p>Cleaning, visualisation, correlation analysis and feature engineering on 17,379 hours of rentals, then Elastic Net and SVR models to predict demand.</p>
-          <div class="actions">
-            <a class="go" href="https://github.com/Dawood2k1/bike-sharing-analysis">Open the notebook</a>
-          </div>
-        </div>
-      </article>
     </div>
 
     <div class="more">
+      <div class="mini">
+        <h4>Bike-sharing demand analysis</h4>
+        <div class="stack">Python · pandas · scikit-learn</div>
+        <p>Cleaning, visualisation and feature engineering on 17,379 hours of rentals, then Elastic Net and SVR models to predict demand.</p>
+        <a href="https://github.com/Dawood2k1/bike-sharing-analysis">Open the notebook</a>
+      </div>
       <div class="mini">
         <h4>Weather Wiz</h4>
         <div class="stack">C++ · CMake</div>
         <p>A command-line app over 40 years of European temperature data, with candlestick charts and moving-average forecasts.</p>
         <a href="https://github.com/Dawood2k1/weather-wiz-cpp">Code on GitHub</a>
-      </div>
-      <div class="mini">
-        <h4>Casebound</h4>
-        <div class="stack">React Native · Expo · Supabase · Jest</div>
-        <p>A mobile courtroom mystery: two complete cases, offline play, and cloud saves secured with PostgreSQL row-level security.</p>
-        <span class="note">University coursework: code available on request.</span>
       </div>
       <div class="mini">
         <h4>Signal processing</h4>
@@ -354,7 +357,7 @@
         <div class="when">2022 – 2028 (expected)</div>
         <div>
           <h4>BSc Computer Science, University of London</h4>
-          <p>Academic direction from Goldsmiths. Object-Oriented Programming 91%, Introduction to Programming 87%, Algorithms and Data Structures 79%, Graphics Programming 77%.</p>
+          <p>Academic direction from Goldsmiths. Object-Oriented Programming 91%, Introduction to Programming I 87%, Algorithms and Data Structures I 79%. Mobile Development 87%, with a Board of Examiners letter for the highest mark of all candidates in the April–September 2026 session.</p>
         </div>
       </div>
       <div class="row">
