@@ -132,7 +132,7 @@
   .mini h4 { margin: 0 0 4px; font-size: 16px; }
   .mini .stack { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
   .mini p { margin: 0 0 8px; font-size: 14.5px; }
-  .mini .note { font-size: 13px; color: var(--muted); }
+  .mini .note, .card .note { margin-top: auto; font-size: 13px; color: var(--muted); }
 
   /* Skills */
   .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
@@ -246,8 +246,8 @@
 
 <section id="projects">
   <div class="wrap">
-    <h2>Projects you can try</h2>
-    <p class="sub">Each of these runs in your browser or has a video, and the code is on GitHub where I can share it.</p>
+    <h2>Projects</h2>
+    <p class="sub">Three run in your browser, one has a video, and the code is on GitHub where I can share it.</p>
     <div class="grid">
       <article class="card">
         <img src="assets/casebound.jpg" alt="Casebound on a phone: the home screen, the theatre scene and an evidence close-up" loading="lazy">
@@ -298,6 +298,24 @@
           </div>
         </div>
       </article>
+      <article class="card">
+        <img src="assets/audio-codec.jpg" alt="Bar chart of file size: original WAV 1,002 KB, fixed Rice coding 857 KB, per-block Rice coding 425 KB" loading="lazy">
+        <div class="body">
+          <h3>Lossless audio codec</h3>
+          <div class="stack">Python · NumPy · Intelligent Signal Processing</div>
+          <p>An encoder and decoder for WAV audio based on Rice coding, packed bit by bit. It picks a setting to suit each block, which made one recording 57.6% smaller and a noisier one 4.2% smaller. Both decode back byte-identical, and I measured the results against the Shannon entropy limit.</p>
+          <span class="note">University coursework: code available on request.</span>
+        </div>
+      </article>
+      <article class="card">
+        <img src="assets/car-counter.jpg" alt="Diagram of tracked cars crossing a counting line on the road to downtown" loading="lazy">
+        <div class="body">
+          <h3>Traffic car counter</h3>
+          <div class="stack">Python · OpenCV · SciPy · Intelligent Signal Processing</div>
+          <p>Finds moving cars with background subtraction and frame differencing, follows each one with Hungarian matching, and filters out pedestrians by shape and speed. It counted all 13 downtown-bound cars in two recordings with no false counts, checked by manual review.</p>
+          <span class="note">University coursework: code available on request.</span>
+        </div>
+      </article>
     </div>
 
     <div class="more">
@@ -314,9 +332,9 @@
         <a href="https://github.com/Dawood2k1/weather-wiz-cpp">Code on GitHub</a>
       </div>
       <div class="mini">
-        <h4>Signal processing</h4>
-        <div class="stack">Python · OpenCV · NumPy</div>
-        <p>Detects, tracks and counts cars in traffic video; recovers a hidden ultrasonic message with hand-written FFT filters; hides text in audio with keyed steganography.</p>
+        <h4>Audio steganography</h4>
+        <div class="stack">Python · NumPy</div>
+        <p>Recovers a hidden ultrasonic message with hand-written FFT filters, and hides text in WAV audio with a keyed pattern.</p>
         <span class="note">University coursework: code available on request.</span>
       </div>
     </div>
